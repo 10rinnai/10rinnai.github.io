@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>열린에너지 대구린나이 | 제품 상담·견적 안내</title>
+<meta name="description" content="전화 없이 카톡으로만 간편 상담! 린나이 공식인증대리점 열린에너지 대구린나이 — 보일러·분배기·구글네스트·온수기·가스레인지·인덕션·업소용 주방기기">
+<meta name="theme-color" content="#C8102E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css">
+<style>
+  :root {
+    --red: #C8102E;
+    --red-dark: #A10B23;
+    --red-soft: #FDF2F4;
+    --charcoal: #232529;
+    --muted: #666B75;
+    --line: #E8EAEE;
+    --bg: #F4F5F7;
+    --card: #FFFFFF;
+    --shadow: 0 2px 10px rgba(35, 37, 41, 0.05);
+    --shadow-hover: 0 6px 18px rgba(200, 16, 46, 0.12);
+    --radius: 16px;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--charcoal);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    line-height: 1.45;
+  }
+
+  .app {
+    max-width: 460px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background: var(--bg);
+    padding-bottom: 36px;
+    box-shadow: 0 0 32px rgba(0,0,0,0.06);
+  }
+
+  /* Header */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--red);
+    color: #fff;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 10px rgba(200, 16, 46, 0.25);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--red);
+    display: grid;
+    place-items: center;
+    font-weight: 900;
+    font-size: 16px;
+    letter-spacing: -0.5px;
+    flex-shrink: 0;
+  }
+  .brand-title {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    line-height: 1.15;
+  }
+  .brand-sub {
+    font-size: 11px;
+    opacity: 0.9;
+    font-weight: 500;
+  }
+  .kakao-top-btn {
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 7px 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.35);
+    white-space: nowrap;
+  }
+
+  /* Intro Banner */
+  .hero {
+    padding: 18px 16px 12px;
+  }
+  .nocall-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--red-soft);
+    color: var(--red);
+    border: 1px solid rgba(200,16,46,0.18);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    margin: 0 0 4px;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+    color: var(--charcoal);
+  }
+  .hero p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* 3x3 Grid */
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 16px 10px;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--charcoal);
+  }
+  .r-badge {
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+    border: 2px solid var(--red);
+    color: var(--red);
+    font-size: 12px;
+    font-weight: 900;
+    display: grid;
+    place-items: center;
+    background: #fff;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 0 16px;
+  }
+
+  .tile {
+    appearance: none;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px 8px 13px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-decoration: none;
+    color: var(--charcoal);
+    transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+    min-height: 112px;
+  }
+  .tile:active, .tile:hover {
+    border-color: rgba(200,16,46,0.45);
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-1px);
+  }
+  .tile svg {
+    width: 46px;
+    height: 46px;
+    display: block;
+  }
+  .tile-name {
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: -0.25px;
+    color: var(--charcoal);
+    text-align: center;
+    line-height: 1.2;
+  }
+  .tile-tag {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--red);
+    background: var(--red-soft);
+    padding: 2px 6px;
+    border-radius: 999px;
+    margin-top: -5px;
+  }
+  .tile.is-link .tile-tag {
+    color: #3E4552;
+    background: #EEF0F4;
+  }
+
+  /* Quick Welcome Card */
+  .welcome-card {
+    margin: 18px 16px 0;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+  .welcome-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .welcome-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 2px solid var(--red);
+    color: var(--red);
+    display: grid;
+    place-items: center;
+    font-weight: 900;
+    font-size: 11px;
+    letter-spacing: -0.3px;
+    flex-shrink: 0;
+    background: #fff;
+  }
+  .welcome-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--charcoal);
+  }
+  .welcome-sub {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .info-rows {
+    display: grid;
+    gap: 6px;
+    font-size: 12.5px;
+    color: #3A3F47;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+  }
+  .info-row {
+    display: flex;
+    gap: 8px;
+  }
+  .info-label {
+    color: var(--muted);
+    font-weight: 600;
+    min-width: 58px;
+    flex-shrink: 0;
+  }
+  .cta-row {
+    margin-top: 14px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .btn-primary, .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-decoration: none;
+    border-radius: 12px;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 12px 10px;
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+  }
+  .btn-primary {
+    background: var(--red);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(200,16,46,0.22);
+  }
+  .btn-primary:active { background: var(--red-dark); }
+  .btn-secondary {
+    background: #F1F3F6;
+    color: var(--charcoal);
+    border: 1px solid var(--line);
+  }
+
+  .footer {
+    text-align: center;
+    padding: 18px 16px 6px;
+    font-size: 11.5px;
+    color: #878D98;
+  }
+
+  /* Detail Bottom Sheet Modal */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 22, 26, 0.48);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 50;
+    padding: 12px 12px 0;
+  }
+  .overlay.open {
+    display: flex;
+    animation: fadeIn 0.16s ease;
+  }
+  .sheet {
+    width: 100%;
+    max-width: 460px;
+    background: #fff;
+    border-radius: 22px 22px 0 0;
+    padding: 18px 18px 26px;
+    max-height: 86vh;
+    overflow-y: auto;
+    box-shadow: 0 -8px 30px rgba(0,0,0,0.16);
+    animation: slideUp 0.2s ease;
+  }
+  .sheet-handle {
+    width: 40px;
+    height: 4px;
+    border-radius: 99px;
+    background: #D8DCE3;
+    margin: 0 auto 14px;
+  }
+  .sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .sheet-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sheet-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #FAFAFB;
+    display: grid;
+    place-items: center;
+    padding: 5px;
+  }
+  .sheet-icon svg {
+    width: 34px;
+    height: 34px;
+  }
+  .sheet-title {
+    font-size: 18px;
+    font-weight: 800;
+    margin: 0;
+    letter-spacing: -0.3px;
+  }
+  .sheet-sub {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 2px 0 0;
+  }
+  .close-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: none;
+    background: #F1F3F6;
+    color: var(--charcoal);
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .sheet-box {
+    background: #F8F9FB;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 14px;
+    margin-bottom: 12px;
+  }
+  .sheet-box-title {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--red);
+    margin: 0 0 8px;
+  }
+  .photo-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 6px;
+    font-size: 13.5px;
+    color: var(--charcoal);
+  }
+  .photo-list li {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .num {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--charcoal);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .template-text {
+    width: 100%;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--charcoal);
+    background: #fff;
+    border: 1px solid #DDE1E8;
+    border-radius: 10px;
+    padding: 10px 11px;
+    resize: none;
+    margin-bottom: 8px;
+  }
+  .copy-feedback {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--red);
+    min-height: 16px;
+    margin-bottom: 8px;
+  }
+  .sheet-actions {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 8px;
+  }
+  .sheet-note {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slideUp { from { transform: translateY(24px); opacity: 0.7; } to { transform: translateY(0); opacity: 1; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">R</div>
+      <div>
+        <div class="brand-title">열린에너지 대구린나이</div>
+        <div class="brand-sub">린나이 공식인증대리점 · 제품 상담</div>
+      </div>
+    </div>
+    <a class="kakao-top-btn" href="http://pf.kakao.com/_ZExnkX/chat" target="_blank" rel="noopener">카톡 열기</a>
+  </header>
+
+  <section class="hero">
+    <div class="nocall-pill">💬 전화 없이 카톡으로만 상담·견적 가능합니다</div>
+    <h1>어떤 제품이 궁금하신가요?</h1>
+    <p>아래 아이콘을 눌러 필요한 사진만 확인하고, 카톡으로 편하게 보내 주세요.</p>
+  </section>
+
+  <div class="section-label">
+    <span class="r-badge">R</span>
+    <span>품목별 간편 안내 (3×3)</span>
+  </div>
+
+  <main class="grid" id="menuGrid"></main>
+
+  <section class="welcome-card">
+    <div class="welcome-head">
+      <div class="welcome-logo">Rinnai</div>
+      <div>
+        <div class="welcome-title">열린에너지 대구린나이 공식 상담</div>
+        <div class="welcome-sub">대구 전지역 · 경산 전지역 방문 설치·교체</div>
+      </div>
+    </div>
+    <div class="info-rows">
+      <div class="info-row">
+        <span class="info-label">상담시간</span>
+        <span>평일 09:00 ~ 19:00 (부재 시 카톡 남겨 주세요)</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">전화번호</span>
+        <span>053-322-3650 / 010-9496-3506</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">매장위치</span>
+        <span>대구 북구 학정로 98-1 (태전동 557-1)</span>
+      </div>
+    </div>
+    <div class="cta-row">
+      <a class="btn-secondary" href="https://blog.naver.com/10rinnai" target="_blank" rel="noopener">블로그 후기</a>
+      <a class="btn-primary" href="http://pf.kakao.com/_ZExnkX/chat" target="_blank" rel="noopener">카톡으로 문의</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    © 열린에너지 대구린나이 · 린나이 공식인증대리점
+  </footer>
+</div>
+
+<!-- Detail Bottom Sheet -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet" id="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <div class="sheet-title-wrap">
+        <div class="sheet-icon" id="sheetIcon"></div>
+        <div>
+          <h2 class="sheet-title" id="sheetTitle"></h2>
+          <p class="sheet-sub" id="sheetSub"></p>
+        </div>
+      </div>
+      <button class="close-btn" id="closeBtn" aria-label="닫기">×</button>
+    </div>
+
+    <div class="sheet-box">
+      <div class="sheet-box-title">📸 찍어 보내 주실 사진</div>
+      <ul class="photo-list" id="photoList"></ul>
+    </div>
+
+    <div class="sheet-box">
+      <div class="sheet-box-title">✍️ 카톡에 그대로 붙여 넣을 문구</div>
+      <textarea class="template-text" id="templateText" rows="3" readonly></textarea>
+      <div class="copy-feedback" id="copyFeedback"></div>
+      <div class="sheet-actions">
+        <button class="btn-secondary" id="copyBtn" type="button">문구 복사</button>
+        <a class="btn-primary" id="sendKakaoBtn" href="http://pf.kakao.com/_ZExnkX/chat" target="_blank" rel="noopener">카톡으로 사진 보내기</a>
+      </div>
+    </div>
+
+    <p class="sheet-note" id="sheetNote"></p>
+  </div>
+</div>
+
+<script>
+const KAKAO_CHAT = "http://pf.kakao.com/_ZExnkX/chat";
+const SMART_STORE = "https://smartstore.naver.com/10rinnai";
+const BOILER_FINDER = "https://r10rinnai.dshan3728.chatgpt.site/";
+
+const ICONS = {
+  boiler: `<svg viewBox="0 0 64 64" fill="none" stroke="#232529" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="16" y="10" width="32" height="44" rx="5" fill="#fff"/>
+    <rect x="26" y="5" width="12" height="5" rx="1.5" fill="#fff"/>
+    <line x1="25" y1="18" x2="39" y2="18" stroke="#C8102E" stroke-width="2.8"/>
+    <circle cx="32" cy="36" r="8" stroke="#2F8F4E" fill="#F2FBF4"/>
+    <path d="M29 37c1.5-3.5 4.5-4.5 6.5-4.5-0.2 3.5-2.3 6.2-5.3 6.8" stroke="#2F8F4E" stroke-width="2"/>
+    <line x1="24" y1="54" x2="24" y2="59"/>
+    <line x1="32" y1="54" x2="32" y2="59"/>
+    <line x1="40" y1="54" x2="40" y2="59"/>
+  </svg>`,
+
+  manifold: `<svg viewBox="0 0 64 64" fill="none" stroke="#232529" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="10" y="17" width="44" height="8" rx="2.5" fill="#fff"/>
+    <rect x="10" y="34" width="44" height="8" rx="2.5" fill="#fff"/>
+    <line x1="18" y1="25" x2="18" y2="34" stroke="#C8102E"/>
+    <line x1="27" y1="25" x2="27" y2="34" stroke="#C8102E"/>
+    <line x1="36" y1="25" x2="36" y2="34" stroke="#C8102E"/>
+    <line x1="45" y1="25" x2="45" y2="34" stroke="#C8102E"/>
+    <line x1="18" y1="42" x2="18" y2="54"/>
+    <line x1="27" y1="42" x2="27" y2="54"/>
+    <line x1="36" y1="42" x2="36" y2="54"/>
+    <line x1="45" y1="42" x2="45" y2="54"/>
+    <circle cx="18" cy="14" r="3" fill="#C8102E" stroke="none"/>
+    <circle cx="27" cy="14" r="3" fill="#C8102E" stroke="none"/>
+    <circle cx="36" cy="14" r="3" fill="#C8102E" stroke="none"/>
+    <circle cx="45" cy="14" r="3" fill="#C8102E" stroke="none"/>
+  </svg>`,
+
+  nest: `<svg viewBox="0 0 64 64" fill="none" stroke="#232529" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="32" cy="32" r="22" fill="#fff"/>
+    <circle cx="32" cy="32" r="16.5" fill="#232529"/>
+    <path d="M22 39 A13 13 0 1 1 42 39" stroke="#C8102E" stroke-width="2.8" fill="none"/>
+    <text x="32" y="36" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" stroke="none" font-family="Pretendard, sans-serif">23°</text>
+  </svg>`,
+
+  waterheater: `<svg viewBox="0 0 64 64" fill="none" stroke="#232529" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="18" y="11" width="28" height="42" rx="5" fill="#fff"/>
+    <rect x="26" y="6" width="12" height="5" rx="1.5" fill="#fff"/>
+    <line x1="25" y1="19" x2="39" y2="19" stroke="#C8102E" stroke-width="2.8"/>
+    <path d="M32 28c0 0-7 8-7 13a7 7 0 0 0 14 0c0-5-7-13-7-13Z" fill="#EDF5FF" stroke="#2B72C9" stroke-width="2.2"/>
+    <line x1="27" y1="53" x2="27" y2="58"/>
+    <line x1="37" y1="53" x2="37" y2="58"/>
+  </svg>`,
+
+  gasrange: `<svg viewBox="0 0 64 64" fill="none" stroke="#232529" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="9" y="13" width="46" height="38" rx="4" fill="#fff"/>
+    <circle cx="22" cy="27" r="7.5"/>
+    <line x1="22" y1="18" x2="22" y2="36"/><line x1="13" y1="27" x2="31" y2="27"/>
+    <circle cx="42" cy="27" r="7.5"/>
+    <line x1="42" y1="18" x2="42" y2="36"/><line x1="33" y1="27" x2="51" y2="27"/>
+    <circle cx="32" cy="40" r="5" stroke="#C8102E"/>
+    <circle cx="19" cy="45.5" r="1.6" fill="#232529" stroke="none"/>
+    <circle cx="45" cy="45.5" r="1.6" fill="#232529" stroke="none"/>
+  </svg>`,
+
+  induction: `<svg viewBox="0 0 64 64" fill="none" stroke="#232529" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="9" y="14" width="46" height="36" rx="4" fill="#F8F9FB"/>
+    <circle cx="24" cy="31" r="9.5" stroke="#232529"/>
+    <circle cx="24" cy="31" r="4.5" stroke="#C8102E"/>
+    <circle cx="43" cy="25" r="5.5"/>
+    <circle cx="43" cy="39" r="4.5"/>
+    <line x1="20" y1="45" x2="32" y2="45" stroke="#C8102E" stroke-width="2.2"/>
+  </svg>`,
+
+  commercial: `<svg viewBox="0 0 64 64" fill="none" stroke="#232529" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="14" y="10" width="36" height="44" rx="3" fill="#fff"/>
+    <line x1="14" y1="22" x2="50" y2="22"/>
+    <line x1="14" y1="34" x2="50" y2="34"/>
+    <line x1="14" y1="46" x2="50" y2="46"/>
+    <line x1="23" y1="16" x2="41" y2="16" stroke="#C8102E" stroke-width="2.8"/>
+    <line x1="25" y1="28" x2="39" y2="28"/>
+    <line x1="25" y1="40" x2="39" y2="40"/>
+    <line x1="19" y1="54" x2="19" y2="58"/>
+    <line x1="45" y1="54" x2="45" y2="58"/>
+  </svg>`,
+
+  price: `<svg viewBox="0 0 64 64" fill="none" stroke="#232529" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 16h7l6 24h24l5-17H21" fill="#fff"/>
+    <circle cx="27" cy="49" r="3.5" fill="#C8102E" stroke="#C8102E"/>
+    <circle cx="44" cy="49" r="3.5" fill="#C8102E" stroke="#C8102E"/>
+    <line x1="29" y1="30" x2="41" y2="30" stroke="#C8102E" stroke-width="2.2"/>
+  </svg>`,
+
+  finder: `<svg viewBox="0 0 64 64" fill="none" stroke="#232529" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="29" cy="29" r="15" fill="#fff"/>
+    <line x1="40" y1="40" x2="53" y2="53" stroke="#C8102E" stroke-width="3.6"/>
+    <path d="M22 30l7-6 7 6v7h-14v-7Z" fill="#FDF2F4" stroke="#232529" stroke-width="2"/>
+  </svg>`
+};
+
+const ITEMS = [
+  {
+    key: "boiler",
+    name: "보일러",
+    sub: "가정용 가스보일러 신규·교체 견적",
+    photos: [
+      "기존 보일러 본체 옆면 모델명 라벨",
+      "보일러 전체와 배관·연통이 함께 보이는 사진 1장",
+      "실내 온도조절기 화면 1장"
+    ],
+    template: "보일러 교체/설치 문의드립니다!\n지역/평수: \n사진 첨부합니다. 예상 비용 알려주세요!",
+    note: "배수구 유무에 따라 콘덴싱/일반형 적합 여부를 바로 확인해 드립니다."
+  },
+  {
+    key: "manifold",
+    name: "분배기",
+    tag: "인기",
+    sub: "보일러 동시 교체 또는 분배기 단독 교체",
+    photos: [
+      "분배기 전체가 보이는 정면 사진",
+      "배관(밸브) 몇 구인지 확인되는 사진",
+      "누수·녹·고장 부위 가까이 찍은 사진 1장"
+    ],
+    template: "분배기 교체/수리 문의드립니다!\n지역: \n구수(모르시면 사진으로): \n사진 첨부합니다!",
+    note: "보일러 교체 시 분배기도 함께 점검·교체하면 난방 효율이 훨씬 좋아집니다."
+  },
+  {
+    key: "nest",
+    name: "구글네스트",
+    tag: "인테리어",
+    sub: "스마트 온도조절기 별도·동시 설치",
+    photos: [
+      "현재 사용 중인 온도조절기 사진 (모델명 포함)",
+      "보일러 본체 모델명 라벨 사진",
+      "인테리어 진행 중이면 입주/시공 예정일 메모"
+    ],
+    template: "구글네스트 설치 문의드립니다!\n지역/인테리어 일정: \n기존 보일러·조절기 사진 첨부합니다!",
+    note: "기존 보일러와 배선 호환 여부를 사진으로 먼저 꼼꼼히 확인해 드립니다."
+  },
+  {
+    key: "waterheater",
+    name: "온수기",
+    sub: "가정용·상업용 가스/전기온수기 설치·교체",
+    photos: [
+      "설치할 벽면·공간 및 배관 사진",
+      "(교체 시) 기존 온수기 모델명 라벨",
+      "전기/가스 용도 및 사용 장소(가정·매장) 메모"
+    ],
+    template: "온수기 설치/교체 문의드립니다!\n지역/사용처: \n사진 첨부합니다. 적합 모델 추천 부탁드려요!",
+    note: "원하시는 온수 사용량에 맞춰 딱 맞는 용량으로 안내해 드립니다."
+  },
+  {
+    key: "gasrange",
+    name: "가스레인지",
+    sub: "빌트인 3구·2구 / 스탠드형 교체·설치",
+    photos: [
+      "현재 가스레인지 전체 상판 사진",
+      "싱크대 타공(하부장 안쪽) 또는 기존 모델명",
+      "도시가스/LPG 여부 메모"
+    ],
+    template: "가스레인지 교체 문의드립니다!\n지역/가스종류(도시가스·LPG): \n사진 첨부합니다!",
+    note: "빌트인 타공 사이즈 호환 여부까지 사진으로 확인 후 안내합니다."
+  },
+  {
+    key: "induction",
+    name: "인덕션",
+    sub: "린나이 인덕션·전기레인지 빌트인/교체",
+    photos: [
+      "기존 가스레인지·인덕션 상판 전체 사진",
+      "싱크대 하부 콘센트 유무 사진 (전력 확인)",
+      "원하시는 화구 수(3구 등) 메모"
+    ],
+    template: "인덕션(전기레인지) 설치 문의드립니다!\n지역/가스레인지→인덕션 교체 여부: \n사진 첨부합니다!",
+    note: "가스 철거 및 전기 콘센트 작업 필요 여부까지 함께 체크해 드립니다."
+  },
+  {
+    key: "commercial",
+    name: "업소용",
+    sub: "식당·카페·급식소 린나이 업소용 기기",
+    photos: [
+      "설치할 주방 공간·배관/가스 위치 사진",
+      "(교체 시) 기존 기기 모델명 라벨",
+      "업종(매장명)·지역 및 필요 품목 메모"
+    ],
+    template: "업소용 기기 문의드립니다!\n업종/지역: \n필요 품목(취반기·튀김기·레인지·세척기 등): \n사진 첨부합니다!",
+    note: "신규 오픈·대량 납품·기존 매장 교체 모두 맞춤 견적 도와드립니다."
+  },
+  {
+    key: "price",
+    name: "가격보기",
+    tag: "스토어",
+    isLink: true,
+    href: SMART_STORE
+  },
+  {
+    key: "finder",
+    name: "보일러찾기",
+    tag: "셀프",
+    isLink: true,
+    href: BOILER_FINDER
+  }
+];
+
+const grid = document.getElementById("menuGrid");
+const overlay = document.getElementById("overlay");
+const sheetIcon = document.getElementById("sheetIcon");
+const sheetTitle = document.getElementById("sheetTitle");
+const sheetSub = document.getElementById("sheetSub");
+const photoList = document.getElementById("photoList");
+const templateText = document.getElementById("templateText");
+const copyFeedback = document.getElementById("copyFeedback");
+const copyBtn = document.getElementById("copyBtn");
+const closeBtn = document.getElementById("closeBtn");
+
+ITEMS.forEach((item) => {
+  const el = document.createElement(item.isLink ? "a" : "button");
+  el.className = "tile" + (item.isLink ? " is-link" : "");
+  if (item.isLink) {
+    el.href = item.href;
+    el.target = "_blank";
+    el.rel = "noopener";
+  } else {
+    el.type = "button";
+    el.addEventListener("click", () => openSheet(item));
+  }
+  el.innerHTML = `
+    ${ICONS[item.key]}
+    <span class="tile-name">${item.name}</span>
+    ${item.tag ? `<span class="tile-tag">${item.tag}</span>` : ""}
+  `;
+  grid.appendChild(el);
+});
+
+function openSheet(item) {
+  sheetIcon.innerHTML = ICONS[item.key];
+  sheetTitle.textContent = item.name;
+  sheetSub.textContent = item.sub;
+  photoList.innerHTML = item.photos
+    .map((p, idx) => `<li><span class="num">${idx + 1}</span><span>${p}</span></li>`)
+    .join("");
+  templateText.value = item.template;
+  document.getElementById("sheetNote").textContent = item.note;
+  copyFeedback.textContent = "";
+  overlay.classList.add("open");
+}
+
+function closeSheet() {
+  overlay.classList.remove("open");
+}
+
+closeBtn.addEventListener("click", closeSheet);
+overlay.addEventListener("click", (e) => {
+  if (e.target === overlay) closeSheet();
+});
+
+copyBtn.addEventListener("click", async () => {
+  templateText.select();
+  templateText.setSelectionRange(0, 9999);
+  let ok = false;
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(templateText.value);
+      ok = true;
+    }
+  } catch (e) {}
+  if (!ok) {
+    try { ok = document.execCommand("copy"); } catch (e) {}
+  }
+  copyFeedback.textContent = ok
+    ? "복사 완료! 이제 '카톡으로 사진 보내기'를 눌러 붙여 넣어 주세요."
+    : "문구를 길게 눌러 복사한 뒤 카톡에 붙여 넣어 주세요.";
+});
+</script>
+</body>
+</html>
