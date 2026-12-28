@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>내 집 보일러 찾기 | 열린에너지 대구린나이</title>
+<meta name="description" content="개인정보 입력 없이 1분 만에 우리 집에 맞는 린나이 보일러 모델명을 확인하세요.">
+<meta property="og:title" content="내 집 보일러 찾기 | 열린에너지 대구린나이">
+<meta property="og:description" content="개인정보 입력 없이 1분 만에 우리 집에 맞는 린나이 보일러 모델명을 확인하세요.">
+<style>
+  :root {
+    --red: #C8102E;
+    --red-dark: #A50D25;
+    --red-soft: #FDF2F4;
+    --charcoal: #232529;
+    --muted: #666B75;
+    --line: #E8EAEE;
+    --bg: #F5F6F8;
+    --card: #FFFFFF;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--charcoal);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    line-height: 1.5;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; cursor: pointer; border: none; background: none; }
+
+  /* Slim Top Header */
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    background: var(--red); color: #fff;
+    padding: 12px 16px;
+    display: flex; align-items: center; justify-content: space-between;
+    box-shadow: 0 2px 10px rgba(200,16,46,.16);
+  }
+  .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .brand-mark {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: #fff; color: var(--red);
+    font-weight: 900; font-size: 14px;
+    display: grid; place-items: center; flex-shrink: 0;
+  }
+  .brand-title { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
+  .brand-sub { font-size: 11px; opacity: .88; white-space: nowrap; }
+  .home-btn {
+    font-size: 12px; font-weight: 700;
+    padding: 6px 11px; border-radius: 999px;
+    background: rgba(255,255,255,.18); color: #fff;
+    white-space: nowrap; flex-shrink: 0;
+  }
+
+  .wrap {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 14px 14px 36px;
+  }
+
+  /* Progress */
+  .prog-row {
+    display: flex; align-items: center; justify-content: space-between;
+    margin: 2px 2px 8px;
+    font-size: 12.5px; font-weight: 700; color: var(--muted);
+  }
+  .prog-step { color: var(--red); font-weight: 800; }
+  .prog-track {
+    height: 6px; border-radius: 999px;
+    background: #E2E5EB; overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .prog-fill {
+    height: 100%; border-radius: 999px;
+    background: var(--red);
+    width: 12.5%;
+    transition: width .28s ease;
+  }
+
+  /* Main Card */
+  .card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 20px 18px 18px;
+    box-shadow: 0 6px 22px rgba(24,28,38,.06);
+    border: 1px solid #ECEEF2;
+  }
+  .q-title {
+    margin: 0 0 6px;
+    font-size: 20px; font-weight: 800;
+    letter-spacing: -0.03em; color: var(--charcoal);
+  }
+  .q-hint {
+    margin: 0 0 14px;
+    font-size: 13.5px; color: var(--muted);
+    word-break: keep-all;
+  }
+  .q-hint.accent {
+    background: var(--red-soft);
+    color: #8F0D22;
+    padding: 10px 12px;
+    border-radius: 12px;
+    font-weight: 600;
+  }
+
+  /* Guide Image */
+  .guide-box {
+    margin: 0 0 14px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    overflow: hidden;
+    background: #FAFAFC;
+  }
+  .guide-box img {
+    display: block; width: 100%; max-height: 220px;
+    object-fit: contain; background: #fff;
+    cursor: zoom-in;
+  }
+  .guide-cap {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 7px 11px;
+    font-size: 11.5px; color: var(--muted);
+    border-top: 1px solid var(--line);
+    background: #FAFBFD;
+  }
+  .guide-zoom-btn {
+    font-size: 11.5px; font-weight: 700; color: var(--red);
+    padding: 2px 6px;
+  }
+
+  /* Options */
+  .options { display: grid; gap: 9px; }
+  .options.grid-2 { grid-template-columns: 1fr 1fr; }
+  .opt {
+    width: 100%;
+    text-align: left;
+    padding: 14px 14px;
+    border-radius: 14px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--charcoal);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    transition: border-color .15s ease, background .15s ease, transform .1s ease;
+    font-size: 14.5px; font-weight: 700;
+    word-break: keep-all;
+  }
+  .opt:active { transform: scale(.985); }
+  .opt.selected {
+    border-color: var(--red);
+    background: var(--red-soft);
+    color: var(--red-dark);
+  }
+  .opt-radio {
+    width: 20px; height: 20px; border-radius: 50%;
+    border: 2px solid #C7CCD6;
+    flex-shrink: 0;
+    display: grid; place-items: center;
+  }
+  .opt.selected .opt-radio {
+    border-color: var(--red);
+    background: var(--red);
+  }
+  .opt.selected .opt-radio::after {
+    content: "";
+    width: 7px; height: 7px; border-radius: 50%;
+    background: #fff;
+  }
+  .opt-sub {
+    display: block;
+    font-size: 12px; font-weight: 500;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .opt.selected .opt-sub { color: #8F0D22; }
+
+  /* Nav */
+  .nav-row {
+    display: flex; gap: 10px;
+    margin-top: 16px;
+  }
+  .btn-prev {
+    flex: 0 0 88px;
+    padding: 13px 10px;
+    border-radius: 13px;
+    background: #F0F2F5;
+    color: var(--charcoal);
+    font-size: 14px; font-weight: 700;
+  }
+  .btn-prev:disabled { opacity: .4; cursor: default; }
+  .btn-next {
+    flex: 1;
+    padding: 13px 16px;
+    border-radius: 13px;
+    background: var(--red);
+    color: #fff;
+    font-size: 14.5px; font-weight: 800;
+  }
+  .btn-next:disabled { background: #D4D8E0; cursor: default; }
+
+  /* Result */
+  .res-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 10px; border-radius: 999px;
+    background: var(--red-soft); color: var(--red);
+    font-size: 12px; font-weight: 800;
+    margin-bottom: 8px;
+  }
+  .res-model {
+    margin: 0 0 6px;
+    font-size: 24px; font-weight: 900;
+    letter-spacing: -0.03em; color: var(--charcoal);
+    word-break: keep-all;
+  }
+  .res-desc {
+    margin: 0 0 14px;
+    font-size: 13.5px; color: var(--muted);
+    word-break: keep-all;
+  }
+  .res-img-wrap {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 14px;
+    text-align: center;
+    margin-bottom: 14px;
+  }
+  .res-img-wrap img {
+    max-width: 100%; max-height: 220px;
+    object-fit: contain; display: block; margin: 0 auto;
+  }
+  .res-img-cap {
+    margin-top: 8px;
+    font-size: 11.5px; color: #8A909B;
+  }
+  .chips {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    margin-bottom: 14px;
+  }
+  .chip {
+    font-size: 12px; font-weight: 600;
+    padding: 5px 10px; border-radius: 999px;
+    background: #F3F4F7; color: #3D424D;
+  }
+  .notes {
+    background: #FFF9EB;
+    border: 1px solid #F3E2B8;
+    color: #6B5212;
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    margin-bottom: 14px;
+    word-break: keep-all;
+  }
+  .notes div + div { margin-top: 4px; }
+  .cta-kakao {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: var(--red); color: #fff;
+    font-size: 15px; font-weight: 800;
+    text-align: center;
+    display: block;
+    box-shadow: 0 4px 14px rgba(200,16,46,.22);
+  }
+  .copy-hint {
+    margin: 7px 0 0;
+    text-align: center;
+    font-size: 11.5px; color: var(--muted);
+  }
+  .res-actions {
+    display: flex; gap: 8px;
+    margin-top: 10px;
+  }
+  .btn-sub {
+    flex: 1;
+    padding: 12px 10px;
+    border-radius: 12px;
+    background: #F1F3F6;
+    color: var(--charcoal);
+    font-size: 13.5px; font-weight: 700;
+    text-align: center;
+    display: block;
+  }
+  .btn-sub.outline {
+    background: #fff;
+    border: 1.5px solid var(--line);
+  }
+  .copy-area {
+    width: 100%;
+    margin-top: 10px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px;
+    font-size: 12.5px;
+    font-family: inherit;
+    color: var(--charcoal);
+    background: #FAFBFD;
+    resize: none;
+  }
+
+  /* Quiet Footer */
+  .quiet-foot {
+    text-align: center;
+    margin-top: 14px;
+    font-size: 12px;
+    color: #8A909B;
+  }
+  .quiet-foot a {
+    color: #5C626E;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  /* Lightbox Modal */
+  .modal {
+    position: fixed; inset: 0; z-index: 60;
+    background: rgba(15,17,22,.82);
+    display: none; align-items: center; justify-content: center;
+    padding: 16px;
+  }
+  .modal.open { display: flex; }
+  .modal-inner {
+    position: relative;
+    max-width: 96vw; max-height: 90vh;
+    background: #fff; border-radius: 16px;
+    overflow: hidden; padding: 8px;
+  }
+  .modal-inner img {
+    display: block; max-width: 90vw; max-height: 78vh;
+    object-fit: contain;
+  }
+  .modal-close {
+    display: block; width: 100%;
+    margin-top: 6px; padding: 10px;
+    border-radius: 10px;
+    background: var(--charcoal); color: #fff;
+    font-size: 14px; font-weight: 700;
+  }
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+    background: rgba(35,37,41,.95); color: #fff;
+    padding: 10px 16px; border-radius: 999px;
+    font-size: 13px; font-weight: 700;
+    opacity: 0; pointer-events: none;
+    transition: opacity .2s ease;
+    z-index: 70;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">R</div>
+    <div>
+      <div class="brand-title">보일러 찾기</div>
+      <div class="brand-sub">열린에너지 대구린나이</div>
+    </div>
+  </div>
+  <a class="home-btn" href="https://10rinnai.github.io/">전체 메뉴</a>
+</header>
+
+<main class="wrap">
+  <div id="wizardWrap">
+    <div class="prog-row">
+      <span class="prog-step" id="stepLabel">STEP 1</span>
+      <span id="stepCount">1 / 8</span>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+    <section class="card" id="questionCard"></section>
+  </div>
+
+  <section class="card" id="resultCard" hidden></section>
+
+  <div class="quiet-foot">
+    개인정보 입력 없음 · <a href="tel:01094963506">잘 모르겠으면 전화 상담 (010-9496-3506)</a>
+  </div>
+</main>
+
+<div class="modal" id="imgModal" role="dialog" aria-modal="true">
+  <div class="modal-inner">
+    <img id="modalImg" src="" alt="안내 사진 크게 보기">
+    <button type="button" class="modal-close" id="modalClose">닫기</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const ASSET_BASE = 'https://r10rinnai.dshan3728.chatgpt.site/';
+const KAKAO_CHAT = 'http://pf.kakao.com/_ZExnkX/chat';
+const CATALOG = {"R331S-13KF (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/4886946676","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image1.jpeg"},"R331S-13KF (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/4886946676","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image1.jpeg"},"R331S-13KE (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/4886946676","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image1.jpeg"},"R331S-13KE (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/4886946676","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image1.jpeg"},"R331S-13MF (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/4886946676","verified":false,"source":"모델별상품연결표.xlsx"},"R331S-13MF (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/4886946676","verified":false,"source":"모델별상품연결표.xlsx"},"R331S-13ME (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/4886946676","verified":false,"source":"모델별상품연결표.xlsx"},"R331S-13ME (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/4886946676","verified":false,"source":"모델별상품연결표.xlsx"},"R331S-16KF (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/4886035505","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image2.jpeg"},"R331S-16KF (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/4886035505","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image2.jpeg"},"R331S-16KE (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/4886035505","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image2.jpeg"},"R331S-16KE (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/4886035505","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image2.jpeg"},"R331S-16MF (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/4886035505","verified":false,"source":"모델별상품연결표.xlsx"},"R331S-16MF (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/4886035505","verified":false,"source":"모델별상품연결표.xlsx"},"R331S-16ME (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/4886035505","verified":false,"source":"모델별상품연결표.xlsx"},"R331S-16ME (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/4886035505","verified":false,"source":"모델별상품연결표.xlsx"},"R331S-20KF (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/4886908363","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image3.jpeg"},"R331S-20KF (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/4886908363","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image3.jpeg"},"R331S-20KE (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/4886908363","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image3.jpeg"},"R331S-20KE (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/4886908363","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image3.jpeg"},"R331S-20MF (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/4886908363","verified":false,"source":"모델별상품연결표.xlsx"},"R331S-20MF (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/4886908363","verified":false,"source":"모델별상품연결표.xlsx"},"R331S-20ME (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/4886908363","verified":false,"source":"모델별상품연결표.xlsx"},"R331S-20ME (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/4886908363","verified":false,"source":"모델별상품연결표.xlsx"},"R331S-25KF (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/4886913889","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image4.jpeg"},"R331S-25KF (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/4886913889","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image4.jpeg"},"R331S-25KE (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/4886913889","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image4.jpeg"},"R331S-25KE (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/4886913889","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image4.jpeg"},"R331S-25MF (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/4886913889","verified":false,"source":"모델별상품연결표.xlsx"},"R331S-25MF (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/4886913889","verified":false,"source":"모델별상품연결표.xlsx"},"R331S-25ME (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/4886913889","verified":false,"source":"모델별상품연결표.xlsx"},"R331S-25ME (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/4886913889","verified":false,"source":"모델별상품연결표.xlsx"},"R331-13KF (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/4646872133","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image5.jpeg"},"R331-13KF (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/4646872133","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image5.jpeg"},"R331-13KE (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/4646872133","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image5.jpeg"},"R331-13KE (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/4646872133","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image5.jpeg"},"R331-16KF (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/4646894476","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image6.jpeg"},"R331-16KF (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/4646894476","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image6.jpeg"},"R331-16KE (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/4646894476","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image6.jpeg"},"R331-16KE (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/4646894476","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image6.jpeg"},"R331-20KF (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/4646897787","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image7.jpeg"},"R331-20KF (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/4646897787","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image7.jpeg"},"R331-20KE (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/4646897787","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image7.jpeg"},"R331-20KE (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/4646897787","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image7.jpeg"},"R331-25KF (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/4646898445","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image8.jpeg"},"R331-25KF (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/4646898445","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image8.jpeg"},"R331-25KE (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/4646898445","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image8.jpeg"},"R331-25KE (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/4646898445","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image8.jpeg"},"R331-30KF (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/4646899450","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image9.jpeg"},"R331-30KF (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/4646899450","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image9.jpeg"},"R331-30KE (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/4646899450","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image9.jpeg"},"R331-30KE (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/4646899450","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image9.jpeg"},"R331-36KF (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/4646900018","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image10.jpeg"},"R331-36KF (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/4646900018","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image10.jpeg"},"R331-36KE (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/4646900018","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image10.jpeg"},"R331-36KE (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/4646900018","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image10.jpeg"},"RC620-15KF (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/8494909181","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image11.jpeg"},"RC620-15KF (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/8494909181","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image11.jpeg"},"RC620-15KE (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/8494909181","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image11.jpeg"},"RC620-15KE (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/8494909181","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image11.jpeg"},"RC620-18KF (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/8494955599","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image12.jpeg"},"RC620-18KF (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/8494955599","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image12.jpeg"},"RC620-18KE (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/8494955599","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image12.jpeg"},"RC620-18KE (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/8494955599","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image12.jpeg"},"RC620-22KF (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/8494966024","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image13.jpeg"},"RC620-22KF (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/8494966024","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image13.jpeg"},"RC620-22KE (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/8494966024","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image13.jpeg"},"RC620-22KE (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/8494966024","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image13.jpeg"},"RC620-27KF (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/8494971654","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image14.jpeg"},"RC620-27KF (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/8494971654","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image14.jpeg"},"RC620-27KE (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/8494971654","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image14.jpeg"},"RC620-27KE (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/8494971654","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image14.jpeg"},"RC620-30KF (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/8494985843","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image15.jpeg"},"RC620-30KF (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/8494985843","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image15.jpeg"},"RC620-30KE (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/8494985843","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image15.jpeg"},"RC620-30KE (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/8494985843","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image15.jpeg"},"RC620-33KF (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/8494989150","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image16.jpeg"},"RC620-33KF (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/8494989150","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image16.jpeg"},"RC620-33KE (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/8494989150","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image16.jpeg"},"RC620-33KE (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/8494989150","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image16.jpeg"},"RC620-38KF (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/8494993130","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image17.jpeg"},"RC620-38KF (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/8494993130","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image17.jpeg"},"RC620-38KE (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/8494993130","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image17.jpeg"},"RC620-38KE (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/8494993130","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image17.jpeg"},"RC620A-15KF (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/13760869599","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image18.png"},"RC620A-15KF (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/13760869599","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image18.png"},"RC620A-15KE (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/13760869599","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image18.png"},"RC620A-15KE (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/13760869599","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image18.png"},"RC620A-18KF (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/13760869600","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image19.png"},"RC620A-18KF (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/13760869600","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image19.png"},"RC620A-18KE (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/13760869600","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image19.png"},"RC620A-18KE (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/13760869600","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image19.png"},"RC620A-22KF (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/13760869602","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image20.png"},"RC620A-22KF (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/13760869602","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image20.png"},"RC620A-22KE (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/13760869602","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image20.png"},"RC620A-22KE (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/13760869602","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image20.png"},"RC620A-27KF (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/13760869603","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image21.png"},"RC620A-27KF (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/13760869603","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image21.png"},"RC620A-27KE (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/13760869603","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image21.png"},"RC620A-27KE (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/13760869603","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image21.png"},"RC620A-30KF (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/13760869604","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image22.png"},"RC620A-30KF (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/13760869604","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image22.png"},"RC620A-30KE (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/13760869604","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image22.png"},"RC620A-30KE (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/13760869604","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image22.png"},"RC620A-33KF (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/13760869605","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image23.png"},"RC620A-33KF (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/13760869605","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image23.png"},"RC620A-33KE (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/13760869605","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image23.png"},"RC620A-33KE (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/13760869605","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image23.png"},"RC620A-38KF (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/13760869606","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image24.png"},"RC620A-38KF (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/13760869606","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image24.png"},"RC620A-38KE (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/13760869606","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image24.png"},"RC620A-38KE (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/13760869606","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image24.png"},"RUB6200-15KF (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/11610433080","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image25.jpeg"},"RUB6200-15KF (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/11610433080","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image25.jpeg"},"RUB6200-15KE (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/11610433080","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image25.jpeg"},"RUB6200-15KE (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/11610433080","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image25.jpeg"},"RUB6200-18KF (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/11610524344","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image26.jpeg"},"RUB6200-18KF (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/11610524344","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image26.jpeg"},"RUB6200-18KE (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/11610524344","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image26.jpeg"},"RUB6200-18KE (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/11610524344","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image26.jpeg"},"RUB6200-22KF (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/11610446490","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image27.jpeg"},"RUB6200-22KF (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/11610446490","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image27.jpeg"},"RUB6200-22KE (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/11610446490","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image27.jpeg"},"RUB6200-22KE (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/11610446490","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image27.jpeg"},"RUB6200-27KF (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/11610492272","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image28.jpeg"},"RUB6200-27KF (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/11610492272","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image28.jpeg"},"RUB6200-27KE (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/11610492272","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image28.jpeg"},"RUB6200-27KE (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/11610492272","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image28.jpeg"},"RUB6200-30KF (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/11610528114","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image29.jpeg"},"RUB6200-30KF (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/11610528114","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image29.jpeg"},"RUB6200-30KE (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/11610528114","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image29.jpeg"},"RUB6200-30KE (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/11610528114","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image29.jpeg"},"RUB6200-33KF (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/11610537022","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image30.jpeg"},"RUB6200-33KF (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/11610537022","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image30.jpeg"},"RUB6200-33KE (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/11610537022","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image30.jpeg"},"RUB6200-33KE (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/11610537022","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image30.jpeg"},"RUB6200-38KF (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/11610544405","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image31.jpeg"},"RUB6200-38KF (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/11610544405","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image31.jpeg"},"RUB6200-38KE (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/11610544405","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image31.jpeg"},"RUB6200-38KE (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/11610544405","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/image31.jpeg"},"RUB8200A-15KF (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/13764348921","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/RUB8200A-15-20261012.jpeg"},"RUB8200A-15KF (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/13764348921","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/RUB8200A-15-20261012.jpeg"},"RUB8200A-15KE (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/13764348921","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/RUB8200A-15-20261012.jpeg"},"RUB8200A-15KE (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/13764348921","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/RUB8200A-15-20261012.jpeg"},"RUB8200A-18KF (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/13764348922","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/RUB8200A-18-20261012.jpeg"},"RUB8200A-18KF (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/13764348922","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/RUB8200A-18-20261012.jpeg"},"RUB8200A-18KE (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/13764348922","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/RUB8200A-18-20261012.jpeg"},"RUB8200A-18KE (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/13764348922","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/RUB8200A-18-20261012.jpeg"},"RUB8200A-22KF (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/13764348923","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/RUB8200A-22-20261012.jpeg"},"RUB8200A-22KF (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/13764348923","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/RUB8200A-22-20261012.jpeg"},"RUB8200A-22KE (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/13764348923","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/RUB8200A-22-20261012.jpeg"},"RUB8200A-22KE (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/13764348923","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/RUB8200A-22-20261012.jpeg"},"RUB8200A-27KF (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/13764348924","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/RUB8200A-27-20261012.jpeg"},"RUB8200A-27KF (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/13764348924","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/RUB8200A-27-20261012.jpeg"},"RUB8200A-27KE (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/13764348924","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/RUB8200A-27-20261012.jpeg"},"RUB8200A-27KE (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/13764348924","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/RUB8200A-27-20261012.jpeg"},"RUB8200A-30KF (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/13764348925","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/RUB8200A-30-20261012.jpeg"},"RUB8200A-30KF (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/13764348925","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/RUB8200A-30-20261012.jpeg"},"RUB8200A-30KE (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/13764348925","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/RUB8200A-30-20261012.jpeg"},"RUB8200A-30KE (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/13764348925","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/RUB8200A-30-20261012.jpeg"},"RUB8200A-33KF (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/13764348926","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/RUB8200A-33-20261012.jpeg"},"RUB8200A-33KF (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/13764348926","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/RUB8200A-33-20261012.jpeg"},"RUB8200A-33KE (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/13764348926","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/RUB8200A-33-20261012.jpeg"},"RUB8200A-33KE (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/13764348926","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/RUB8200A-33-20261012.jpeg"},"RUB8200A-38KF (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/13764348927","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/RUB8200A-38-20261012.jpeg"},"RUB8200A-38KF (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/13764348927","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/RUB8200A-38-20261012.jpeg"},"RUB8200A-38KE (LNG)":{"url":"https://smartstore.naver.com/10rinnai/products/13764348927","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/RUB8200A-38-20261012.jpeg"},"RUB8200A-38KE (LPG)":{"url":"https://smartstore.naver.com/10rinnai/products/13764348927","verified":false,"source":"모델별상품연결표.xlsx","image":"assets/products/model-images/RUB8200A-38-20261012.jpeg"}};
+
+const STEP_IMAGES = {
+  gas: ['assets/step01_master.png', '가스 종류 LNG / LPG 구분 사진'],
+  drain: ['assets/step02_master.png', '배수구 위치와 거리 확인 사진'],
+  exhaust: ['assets/step03_updated.png', 'FF 방식 / FE 방식 연통 비교'],
+  structure: ['assets/step04_updated.png', '하향식 / 상향식 난방배관 안내'],
+  area: ['assets/step06_master.png', '우리 집 평형 선택 안내'],
+  line: ['assets/step07_master.png', '울트라파인버블 안내'],
+  wifi: ['assets/step08_master.png', 'AIoT 휴대폰 제어 안내'],
+  tier: ['assets/step09_master.png', '보일러 등급 선택 안내'],
+  zones: ['assets/zones.jpg', '각방온도조절 시스템 구성도']
+};
+
+const QUESTIONS = [
+  ['gas', '가스의 종류', '사용하시는 가스(LNG/LPG)를 선택해 주세요.', [
+    ['LNG', 'LNG · 도시가스', '대부분의 아파트·주택'],
+    ['LPG', 'LPG · 액화석유가스', '개별 가스통·벌크탱크']
+  ]],
+  ['drain', '배수구 위치 및 거리', '보일러에서 배수구까지 거리를 확인해 주세요.', [
+    ['near', '있음 · 3m 이내', '친환경 콘덴싱 보일러만 시공 가능'],
+    ['far', '있음 · 3m 초과', '콘덴싱·일반 보일러 선택 가능'],
+    ['none', '배수구 없음', '일반 보일러만 설치 가능']
+  ]],
+  ['exhaust', '배기 방식 (연통)', '기존 보일러 상단 연통 개수를 확인해 주세요.', [
+    ['FF', '기본 (FF 방식)', '일반적인 외벽 관통 연통'],
+    ['FE', '특수 (FE 방식)', '주방 옆 별도 보일러실·현관문 옆']
+  ]],
+  ['structure', '난방 배관 방식', '우리 집 난방 배관 구조를 선택해 주세요.', [
+    ['K', '기본 (하향식)', '대부분의 일반 아파트·주택'],
+    ['M', '복층 · 상향식', '복층 구조 또는 배관이 위쪽으로 연결']
+  ]],
+  ['zones', '각방제어 시스템', '방마다 개별 온도조절기가 설치되어 있나요?', [
+    ['yes', '네, 설치되어 있어요', '방마다 온도조절기 있음'],
+    ['no', '아니요, 없어요', '거실에 조절기 1개만 있음']
+  ]],
+  ['area', '우리 집 평수', '거주하시는 집의 난방 면적을 선택해 주세요.', [
+    ['18', '18평 이하', ''],
+    ['30', '30평형', ''],
+    ['40', '40평형', ''],
+    ['50', '50평형', ''],
+    ['60', '60평형', ''],
+    ['65', '65평형', ''],
+    ['70', '70평형', '']
+  ]],
+  ['line', '울트라파인버블 옵션', '피부 보습 유지·욕실 붉은 물때 감소 기능이 있는 프리미엄 라인이에요.', [
+    ['normal', '기본형', '표준 성능으로 실속 있게'],
+    ['bubble', '울트라파인버블 업그레이드', '피부 수분·물때 감소 케어']
+  ]],
+  ['wifi', 'AIoT 휴대폰 제어', '무선공유기가 있다면 밖에서도 스마트폰으로 온도 제어가 가능해요.', [
+    ['no', '기본형', '조절기로 직접 사용'],
+    ['yes', 'AIoT 업그레이드', '스마트폰 원격·학습 제어']
+  ]]
+];
+
+const TIER_Q = ['tier', '일반 보일러 등급 선택', '배수구 없음·3m 초과 환경의 일반 보일러 옵션이에요.', [
+  ['standard', '일반형 · R331S', '온수 3단계 조절'],
+  ['premium', '고급형 · R331', '온수 1℃ 미세 설정']
+]];
+
+const FAR_Q = ['tier', '보일러 종류 선택', '배수구 3m 초과: 현장 배수 연장 확인 후 최종 확정됩니다.', [
+  ['standard', '일반보일러 · R331S', '온수 3단계'],
+  ['premium', '일반보일러 · R331', '온수 1℃ 설정'],
+  ['RC620', '콘덴싱 · RC620', '친환경 기본형'],
+  ['RC620A', '콘덴싱 AIoT · RC620A', '스마트폰 제어'],
+  ['RUB6200', '울트라파인버블 · RUB6200', '미세버블 케어'],
+  ['RUB8200A', '울트라파인버블 AIoT · RUB8200A', '미세버블 + 스마트폰 제어']
+]];
+
+let answers = {};
+let stepIdx = 0;
+let autoTimer = null;
+
+function allowedFamilies(a) {
+  if (a.drain === 'none') return ['R331S', 'R331'];
+  const wifi = a.zones === 'yes' ? 'no' : a.wifi;
+  let cond = ['RC620', 'RC620A', 'RUB6200', 'RUB8200A'];
+  if (a.line === 'normal') cond = cond.filter(f => !f.startsWith('RUB'));
+  if (a.line === 'bubble') cond = cond.filter(f => f.startsWith('RUB'));
+  if (wifi === 'yes') cond = cond.filter(f => f.endsWith('A'));
+  if (wifi === 'no') cond = cond.filter(f => !f.endsWith('A'));
+  return a.drain === 'far' && a.line !== 'bubble' && wifi !== 'yes'
+    ? ['R331S', 'R331', ...cond]
+    : cond;
+}
+
+function needed(a) {
+  const base = QUESTIONS.filter(q =>
+    !(['line', 'wifi'].includes(q[0]) && a.drain === 'none') &&
+    (q[0] !== 'wifi' || a.zones !== 'yes')
+  );
+  if (a.drain === 'none') base.push(TIER_Q);
+  if (a.drain === 'far') {
+    const fams = allowedFamilies(a);
+    base.push([
+      FAR_Q[0], FAR_Q[1], FAR_Q[2],
+      FAR_Q[3].filter(([v]) => fams.includes(v === 'standard' ? 'R331S' : v === 'premium' ? 'R331' : v))
+    ]);
+  }
+  return base;
+}
+
+function changeAnswer(a, key, val) {
+  const next = { ...a, [key]: val };
+  if (key === 'drain') { delete next.line; delete next.wifi; delete next.tier; }
+  if (key === 'zones') { delete next.wifi; delete next.tier; }
+  if (key === 'line') { delete next.wifi; delete next.tier; }
+  if (key === 'wifi') delete next.tier;
+  return next;
+}
+
+function getLabel(k, v) {
+  const all = [...QUESTIONS, TIER_Q, FAR_Q];
+  const q = all.find(x => x[0] === k);
+  const opt = q?.[3].find(o => o[0] === v);
+  return opt ? opt[1] : '';
+}
+
+function recommend(a) {
+  let x = { ...a };
+  if (x.drain === 'none') { x.line = 'normal'; x.wifi = 'no'; }
+  if (x.zones === 'yes') { x.wifi = 'no'; }
+  const qs = needed(x);
+  if (!qs.every(q => q[3].some(o => o[0] === x[q[0]]))) {
+    return { status: 'incomplete', model: null, notes: ['모든 항목을 선택해 주세요.'] };
+  }
+  const cond = x.drain === 'near' || (x.drain === 'far' && ['RC620', 'RC620A', 'RUB6200', 'RUB8200A'].includes(x.tier));
+  const family = (x.drain === 'far' && cond)
+    ? x.tier
+    : cond
+      ? (x.line === 'bubble' ? (x.wifi === 'yes' ? 'RUB8200A' : 'RUB6200') : (x.wifi === 'yes' ? 'RC620A' : 'RC620'))
+      : (x.tier === 'premium' ? 'R331' : 'R331S');
+
+  if (x.zones === 'yes' && ['RC620A', 'RUB8200A'].includes(family)) {
+    return {
+      status: 'blocked', family, model: null, display: null, productUrl: null,
+      notes: [
+        `각방제어 시스템이 있는 경우 ${family} 모델은 설치할 수 없어요.`,
+        x.line === 'bubble' ? 'AIoT 미선택으로 바꾸면 RUB6200을 설치할 수 있어요.' : 'AIoT 미선택으로 바꾸면 RC620을 설치할 수 있어요.'
+      ]
+    };
+  }
+
+  const caps = cond
+    ? { 18:15, 30:18, 40:22, 50:27, 60:30, 65:33, 70:38 }
+    : x.tier === 'premium'
+      ? { 18:13, 30:16, 40:20, 50:25, 60:30, 70:36 }
+      : { 18:13, 30:16, 40:20, 50:25 };
+
+  const capacity = caps[x.area];
+  const notes = [];
+  if (x.drain === 'far' && cond) notes.push('배수구 3m 초과: 현장 배수 연장과 구배 확인이 필요해요.');
+  if (!cond) notes.push(x.drain === 'far' ? '배수구 3m 초과: 일반보일러 설치 가능 여부를 현장에서 확인해 주세요.' : '배수구 없음: 일반보일러 설치 가능 여부를 현장에서 확인해 주세요.');
+  if (!capacity) notes.push(x.area === '65' ? '일반보일러 65평 대응 모델은 상담 후 안내드려요.' : 'R331S는 50평형까지만 지원해요. R331 고급형으로 바꾸시거나 상담해 주세요.');
+
+  const model = capacity ? `${family}-${capacity}${x.structure}${x.exhaust === 'FF' ? 'F' : 'E'}` : null;
+  const key = model ? `${model} (${x.gas})` : null;
+  const item = key ? CATALOG[key] : null;
+  let productUrl = null;
+  if (item && typeof item.url === 'string' && item.url.startsWith('https://smartstore.naver.com/10rinnai/products/')) {
+    productUrl = item.url;
+  }
+  const imgRel = item?.image || (family ? `assets/products/${family}.jpg` : null);
+  return {
+    status: !model ? 'consult' : 'matched',
+    family, capacity, model, display: key, notes, productUrl,
+    imgUrl: imgRel ? ASSET_BASE + imgRel : null,
+    fallbackImg: family ? ASSET_BASE + `assets/products/${family}.jpg` : null
+  };
+}
+
+function buildSummary(a, r) {
+  const lines = ['[열린에너지 · 보일러 찾기 결과]'];
+  needed(a).forEach(q => lines.push(`• ${q[1]}: ${getLabel(q[0], a[q[0]])}`));
+  lines.push(`• 추천 모델: ${r.status === 'blocked' ? '설치 불가' : (r.display || '상담 필요')}`);
+  return lines.join('\n');
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+function copyText(txt) {
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = txt;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    if (ok) return true;
+  } catch {}
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(txt).catch(() => {});
+    return true;
+  }
+  return false;
+}
+
+function openModal(src, alt) {
+  const m = document.getElementById('imgModal');
+  const img = document.getElementById('modalImg');
+  img.src = src; img.alt = alt || '안내 사진';
+  m.classList.add('open');
+}
+document.getElementById('modalClose').onclick = () => document.getElementById('imgModal').classList.remove('open');
+document.getElementById('imgModal').onclick = e => {
+  if (e.target.id === 'imgModal') e.currentTarget.classList.remove('open');
+};
+
+function renderStep() {
+  const qs = needed(answers);
+  if (stepIdx >= qs.length) stepIdx = qs.length - 1;
+  const q = qs[stepIdx];
+  const [key, title, hint, opts] = q;
+
+  document.getElementById('wizardWrap').hidden = false;
+  document.getElementById('resultCard').hidden = true;
+  document.getElementById('stepLabel').textContent = `STEP ${stepIdx + 1}`;
+  document.getElementById('stepCount').textContent = `${stepIdx + 1} / ${qs.length}`;
+  document.getElementById('progFill').style.width = `${((stepIdx + 1) / qs.length) * 100}%`;
+
+  const imgInfo = STEP_IMAGES[key];
+  const guideHtml = imgInfo ? `
+    <div class="guide-box">
+      <img src="${ASSET_BASE + imgInfo[0]}" alt="${imgInfo[1]}" loading="lazy"
+           onclick="openModal('${ASSET_BASE + imgInfo[0]}','${imgInfo[1]}')">
+      <div class="guide-cap">
+        <span>사진을 누르면 크게 보여요</span>
+        <button type="button" class="guide-zoom-btn"
+                onclick="openModal('${ASSET_BASE + imgInfo[0]}','${imgInfo[1]}')">크게 보기</button>
+      </div>
+    </div>` : '';
+
+  const isArea = key === 'area';
+  const optsHtml = opts.map(([val, label, sub]) => `
+    <button type="button" class="opt ${answers[key] === val ? 'selected' : ''}" data-val="${val}">
+      <div>
+        <div>${label}</div>
+        ${sub ? `<span class="opt-sub">${sub}</span>` : ''}
+      </div>
+      <span class="opt-radio" aria-hidden="true"></span>
+    </button>
+  `).join('');
+
+  const card = document.getElementById('questionCard');
+  card.innerHTML = `
+    <h1 class="q-title">${title}</h1>
+    <p class="q-hint ${key === 'line' ? 'accent' : ''}">${hint}</p>
+    ${guideHtml}
+    <div class="options ${isArea ? 'grid-2' : ''}">${optsHtml}</div>
+    <div class="nav-row">
+      <button type="button" class="btn-prev" id="prevBtn" ${stepIdx === 0 ? 'disabled' : ''}>이전</button>
+      <button type="button" class="btn-next" id="nextBtn" ${!opts.some(o => o[0] === answers[key]) ? 'disabled' : ''}>
+        ${stepIdx === qs.length - 1 ? '결과 보기' : '다음'}
+      </button>
+    </div>
+  `;
+
+  card.querySelectorAll('.opt').forEach(btn => {
+    btn.onclick = () => {
+      const val = btn.dataset.val;
+      answers = changeAnswer(answers, key, val);
+      card.querySelectorAll('.opt').forEach(b => b.classList.toggle('selected', b === btn));
+      document.getElementById('nextBtn').disabled = false;
+      clearTimeout(autoTimer);
+      autoTimer = setTimeout(() => {
+        const nextQs = needed(answers);
+        if (stepIdx < nextQs.length - 1) {
+          stepIdx++;
+          renderStep();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          renderResult();
+        }
+      }, 210);
+    };
+  });
+
+  document.getElementById('prevBtn').onclick = () => {
+    clearTimeout(autoTimer);
+    if (stepIdx > 0) { stepIdx--; renderStep(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  };
+  document.getElementById('nextBtn').onclick = () => {
+    clearTimeout(autoTimer);
+    const nextQs = needed(answers);
+    if (stepIdx < nextQs.length - 1) { stepIdx++; renderStep(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    else renderResult();
+  };
+}
+
+function renderResult() {
+  const r = recommend(answers);
+  const sum = buildSummary(answers, r);
+  const qs = needed(answers);
+
+  document.getElementById('wizardWrap').hidden = true;
+  const rc = document.getElementById('resultCard');
+  rc.hidden = false;
+
+  const badge = r.status === 'blocked' ? '설치 제한 안내' : (r.model ? '우리 집 추천 모델' : '상담 추천');
+  const heading = r.status === 'blocked' ? `${r.family} 설치 불가` : (r.display || '상담 후 용량 확정 필요');
+  const desc = r.model
+    ? '선택하신 조건에 맞는 린나이 보일러예요. 아래 버튼을 누르면 결과가 복사되고 바로 카톡 상담방이 열려요.'
+    : '선택하신 조건은 현장 환경 확인이 필요해요. 카톡으로 결과를 보내 주시면 바로 안내해 드릴게요.';
+
+  const imgHtml = (r.model && r.imgUrl) ? `
+    <div class="res-img-wrap">
+      <img src="${r.imgUrl}" alt="린나이 ${r.model}" onerror="this.onerror=null;this.src='${r.fallbackImg}'">
+      <div class="res-img-cap">실제 설치 환경에 따라 최종 모델은 확인 후 확정돼요</div>
+    </div>` : '';
+
+  const chipsHtml = qs.map(q => `<span class="chip">${getLabel(q[0], answers[q[0]])}</span>`).join('');
+  const notesHtml = r.notes.length
+    ? `<div class="notes">${r.notes.map(n => `<div>• ${n}</div>`).join('')}</div>`
+    : '';
+
+  rc.innerHTML = `
+    <div class="res-badge">${badge}</div>
+    <h1 class="res-model">${heading}</h1>
+    <p class="res-desc">${desc}</p>
+    ${imgHtml}
+    <div class="chips">${chipsHtml}</div>
+    ${notesHtml}
+    <button type="button" class="cta-kakao" id="kakaoConsultBtn">카톡으로 이 모델 상담하기</button>
+    <p class="copy-hint">누르면 조건이 자동 복사되고 카톡방이 열려요</p>
+    <div class="res-actions">
+      ${r.productUrl ? `<a class="btn-sub outline" href="${r.productUrl}" target="_blank" rel="noopener">상품 보기</a>` : ''}
+      <button type="button" class="btn-sub" id="copyOnlyBtn">결과 복사</button>
+      <button type="button" class="btn-sub" id="restartBtn">다시 찾기</button>
+    </div>
+    <textarea class="copy-area" id="copyArea" rows="6" readonly hidden>${sum}</textarea>
+  `;
+
+  document.getElementById('kakaoConsultBtn').onclick = () => {
+    copyText(sum);
+    showToast('결과 복사 완료! 카톡방에 붙여넣기 해 주세요');
+    setTimeout(() => { window.location.href = KAKAO_CHAT; }, 380);
+  };
+  document.getElementById('copyOnlyBtn').onclick = () => {
+    const ok = copyText(sum);
+    if (ok) showToast('선택 결과가 복사되었어요!');
+    else {
+      const ta = document.getElementById('copyArea');
+      ta.hidden = false; ta.select();
+    }
+  };
+  document.getElementById('restartBtn').onclick = () => {
+    answers = {}; stepIdx = 0;
+    renderStep();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+renderStep();
+</script>
+</body>
+</html>
