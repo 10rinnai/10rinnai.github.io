@@ -263,6 +263,26 @@
     display: block;
     box-shadow: 0 4px 14px rgba(200,16,46,.22);
   }
+  .cta-store {
+    width: 100%;
+    margin-top: 9px;
+    padding: 13px 16px;
+    border-radius: 14px;
+    background: #fff;
+    color: var(--charcoal);
+    border: 1.5px solid #232529;
+    font-size: 14.5px; font-weight: 800;
+    text-align: center;
+    display: block;
+    text-decoration: none;
+  }
+  .cta-store small {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-top: 2px;
+  }
   .copy-hint {
     margin: 7px 0 0;
     text-align: center;
@@ -700,18 +720,27 @@ function renderResult() {
   const badge = r.status === 'blocked' ? '설치 제한 안내' : (r.model ? '우리 집 추천 모델' : '상담 추천');
   const heading = r.status === 'blocked' ? `${r.family} 설치 불가` : (r.display || '상담 후 용량 확정 필요');
   const desc = r.model
-    ? '선택하신 조건에 맞는 린나이 보일러예요. 아래 버튼을 누르면 결과가 복사되고 바로 카톡 상담방이 열려요.'
+    ? '선택하신 조건에 맞는 린나이 보일러예요. 카톡으로 편하게 상담받거나 스마트스토어에서 바로 가격·구매를 확인해 보세요.'
     : '선택하신 조건은 현장 환경 확인이 필요해요. 카톡으로 결과를 보내 주시면 바로 안내해 드릴게요.';
 
+  const imgInner = `<img src="${r.imgUrl}" alt="린나이 ${r.model}" onerror="this.onerror=null;this.src='${r.fallbackImg}'">`;
   const imgHtml = (r.model && r.imgUrl) ? `
     <div class="res-img-wrap">
-      <img src="${r.imgUrl}" alt="린나이 ${r.model}" onerror="this.onerror=null;this.src='${r.fallbackImg}'">
+      ${r.productUrl ? `<a href="${r.productUrl}" target="_blank" rel="noopener" aria-label="${r.model} 스마트스토어 상품 보기">${imgInner}</a>` : imgInner}
       <div class="res-img-cap">실제 설치 환경에 따라 최종 모델은 확인 후 확정돼요</div>
     </div>` : '';
 
-  const chipsHtml = qs.map(q => `<span class="chip">${getLabel(q[0], answers[q[0]])}</span>`).join('');
+  const chipText = (k, v) => {
+    if (k === 'line' && v === 'normal') return '일반 라인';
+    if (k === 'wifi' && v === 'no') return '일반 조절기';
+    return getLabel(k, v);
+  };
+  const chipsHtml = qs.map(q => `<span class="chip">${chipText(q[0], answers[q[0]])}</span>`).join('');
   const notesHtml = r.notes.length
     ? `<div class="notes">${r.notes.map(n => `<div>• ${n}</div>`).join('')}</div>`
+    : '';
+  const storeBtnHtml = r.productUrl
+    ? `<a class="cta-store" href="${r.productUrl}" target="_blank" rel="noopener">스마트스토어에서 가격·구매 보기 ↗<small>추천 모델 상품 페이지로 바로 이동해요</small></a>`
     : '';
 
   rc.innerHTML = `
@@ -723,8 +752,8 @@ function renderResult() {
     ${notesHtml}
     <button type="button" class="cta-kakao" id="kakaoConsultBtn">카톡으로 이 모델 상담하기</button>
     <p class="copy-hint">누르면 조건이 자동 복사되고 카톡방이 열려요</p>
+    ${storeBtnHtml}
     <div class="res-actions">
-      ${r.productUrl ? `<a class="btn-sub outline" href="${r.productUrl}" target="_blank" rel="noopener">상품 보기</a>` : ''}
       <button type="button" class="btn-sub" id="copyOnlyBtn">결과 복사</button>
       <button type="button" class="btn-sub" id="restartBtn">다시 찾기</button>
     </div>
